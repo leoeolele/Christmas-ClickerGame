@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://5fr4y0b4e60n" path="res://Node2d.cs" id="1_0e48y"]
 [ext_resource type="Texture2D" uid="uid://cpw03fbq2t4pr" path="res://Art/Background.png" id="1_wtcfe"]
+[ext_resource type="Texture2D" uid="uid://d0cge0u8o4w4f" path="res://art/bolinha.png" id="3_epypp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l1l2i"]
 bg_color = Color(0.4, 0.22352941, 0.19215687, 1)
@@ -38,4 +39,13 @@ theme_override_font_sizes/font_size = 40
 text = "CLIQUES: 0
 "
 
+[node name="Bolinha" type="Sprite2D" parent="." unique_id=1850822326]
+visible = false
+texture_filter = 1
+position = Vector2(347, 32)
+texture = ExtResource("3_epypp")
+
+[node name="Timer" type="Timer" parent="." unique_id=968425982]
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
