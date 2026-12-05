@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bls2nwi65cm7k"]
+
+[ext_resource type="Script" uid="uid://5fr4y0b4e60n" path="res://Node2d.cs" id="1_0e48y"]
+[ext_resource type="Texture2D" uid="uid://cpw03fbq2t4pr" path="res://Art/Background.png" id="1_wtcfe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l1l2i"]
+bg_color = Color(0.4, 0.22352941, 0.19215687, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_epypp"]
+bg_color = Color(0.41568628, 0.74509805, 0.1882353, 1)
+
+[node name="Node2D" type="Node2D" unique_id=1394541654]
+script = ExtResource("1_0e48y")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1238387623]
+texture_filter = 1
+position = Vector2(577.50006, 325.5)
+scale = Vector2(7.18125, 7.144445)
+texture = ExtResource("1_wtcfe")
+
+[node name="Button" type="Button" parent="." unique_id=462504936]
+offset_left = 455.0
+offset_top = 537.0
+offset_right = 676.0
+offset_bottom = 645.0
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_l1l2i")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_epypp")
+action_mode = 0
+text = "CLIQUE AQUI"
+
+[node name="Label" type="Label" parent="." unique_id=1619193545]
+offset_left = 800.0
+offset_top = 21.0
+offset_right = 1118.0
+offset_bottom = 134.0
+theme_override_font_sizes/font_size = 40
+text = "CLIQUES: 0
+"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
